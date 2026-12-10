@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="حلوة — متجر حلويات شرقية وغربية وشوكولاتة فاخرة" />
+    <title>حلوة | حلويات تصنع السعادة</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="announcement">
+      <p>توصيل مجاني للطلبات فوق 200 ر.س <span>•</span> توصيل سريع خلال 24 ساعة</p>
+    </div>
+
+    <header class="header">
+      <a class="brand" href="#" aria-label="الرئيسية">
+        <span class="brand-mark">ح</span>
+        <span class="brand-name">حلوة</span>
+      </a>
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <a class="active" href="#products">المنتجات</a>
+        <a href="#categories">الأقسام</a>
+        <a href="#story">قصتنا</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="البحث">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        </button>
+        <button class="icon-btn cart-btn" id="cartBtn" aria-label="سلة التسوق">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" aria-label="القائمة">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">طازجة كل يوم</span>
+          <h1>لحظات حلوة<br /><em>تستحقها.</em></h1>
+          <p>اكتشف تشكيلة ناعمة من أشهى الحلويات الشرقية والغربية، صنعت بعناية لتملأ يومك بالسعادة.</p>
+          <a class="primary-btn" href="#products">تسوّق الآن <span>←</span></a>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-circle"></div>
+          <div class="hero-image" role="img" aria-label="صينية حلويات متنوعة"></div>
+          <div class="fresh-badge">
+            <span>100%</span>
+            <small>طازجة</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="categories" id="categories">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">اختر مزاجك</span>
+            <h2>تسوق حسب القسم</h2>
+          </div>
+          <a href="#products">عرض الكل <span>←</span></a>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </section>
+
+      <section class="products" id="products">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">الأكثر طلبًا</span>
+            <h2>اختياراتنا المميزة</h2>
+          </div>
+          <div class="filter-list" id="filters">
+            <button class="filter active" data-category="الكل">الكل</button>
+            <button class="filter" data-category="شرقية">شرقية</button>
+            <button class="filter" data-category="شوكولاتة">شوكولاتة</button>
+            <button class="filter" data-category="كيك">كيك</button>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
+      <section class="story" id="story">
+        <div class="story-image" role="img" aria-label="خباز يحضر الحلويات"></div>
+        <div class="story-content">
+          <span class="eyebrow">من المطبخ إلى قلبك</span>
+          <h2>نصنع الحلاوة<br />بأجود المكونات</h2>
+          <p>من أجود أنواع الشوكولاتة إلى المكسرات المختارة بعناية، نستخدم مكونات طبيعية ونصفات تقليدية تصنع فرقًا في كل لقمة.</p>
+          <div class="story-features">
+            <div><strong>طازجة يوميًا</strong><span>نجهز طلبك بعناية</span></div>
+            <div><strong>مكونات مختارة</strong><span>جودة لا نقبل أقل منها</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="footer-brand">
+        <a class="brand" href="#"><span class="brand-mark">ح</span><span class="brand-name">حلوة</span></a>
+        <p>لحظات حلوة تستحقها كل يوم.</p>
+      </div>
+      <div class="footer-links">
+        <strong>روابط سريعة</strong>
+        <a href="#products">المنتجات</a>
+        <a href="#categories">الأقسام</a>
+        <a href="#story">قصتنا</a>
+      </div>
+      <div class="footer-links">
+        <strong>خدمة العملاء</strong>
+        <a href="#">تتبع الطلب</a>
+        <a href="#">سياسة الاسترجاع</a>
+        <a href="mailto:hello@sweet.sa">hello@sweet.sa</a>
+      </div>
+      <div class="newsletter">
+        <strong>لا تفوّت العروض الجديدة</strong>
+        <form id="newsletterForm">
+          <input type="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" required />
+          <button type="submit" aria-label="اشتراك">←</button>
+        </form>
+      </div>
+    </footer>
+
+    <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+      <button class="close-btn" id="closeSearch" aria-label="إغلاق">×</button>
+      <div class="search-box">
+        <span>ابحث عن حلاوتك المفضلة</span>
+        <input id="searchInput" type="search" placeholder="مثلاً: بقلاوة..." />
+      </div>
+    </div>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+      <div class="cart-header">
+        <h3>سلة التسوق</h3>
+        <button class="close-btn" id="closeCart" aria-label="إغلاق">×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="cart-total"><span>الإجمالي</span><strong id="cartTotal">0 ر.س</strong></div>
+        <button class="checkout-btn">إتمام الطلب</button>
+      </div>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+    <div class="toast" id="toast">أُضيفت إلى السلة</div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

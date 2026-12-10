@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500">
+  <defs>
+    <linearGradient id="plate" x2="0" y2="1"><stop stop-color="#fffdf9"/><stop offset="1" stop-color="#dcd1c5"/></linearGradient>
+  </defs>
+  <ellipse cx="350" cy="425" rx="280" ry="42" fill="#d1b6a6" opacity=".35"/>
+  <ellipse cx="350" cy="400" rx="280" ry="70" fill="url(#plate)" stroke="#baa18e" stroke-width="5"/>
+  <ellipse cx="350" cy="390" rx="245" ry="48" fill="#eee3d6"/>
+  <g stroke="#8b5b3d" stroke-width="4">
+    <g fill="#eabf79">
+      <path d="M170 355l70-32 72 25-72 34z"/><path d="M170 355v38l72 29v-43z" fill="#d79e52"/><path d="M240 323l72 25v44l-72-29z" fill="#bd7941"/>
+    </g>
+    <g fill="#c58d54">
+      <path d="M330 315l75-28 76 31-79 34z"/><path d="M330 315v43l72 31v-37z" fill="#e0ae69"/><path d="M402 352l79-34v40l-79 31z" fill="#bd7941"/>
+    </g>
+    <g fill="#f0cf95">
+      <path d="M245 270l62-25 64 25-65 30z"/><path d="M245 270v38l61 25v-33z" fill="#d6a65e"/><path d="M306 300l65-30v38l-65 25z" fill="#e3b978"/>
+    </g>
+  </g>
+  <g fill="#6d7658"><circle cx="213" cy="346" r="8"/><circle cx="260" cy="329" r="7"/><circle cx="375" cy="308" r="8"/><circle cx="450" cy="312" r="7"/><circle cx="290" cy="268" r="7"/></g>
+  <g fill="#ef9aa9"><circle cx="215" cy="338" r="5"/><circle cx="343" cy="295" r="5"/><circle cx="432" cy="305" r="5"/></g>
+</svg>
