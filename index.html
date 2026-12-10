@@ -19,9 +19,9 @@
         <span class="brand-name">حلوة</span>
       </a>
       <nav class="nav" aria-label="التنقل الرئيسي">
-        <a class="active" href="#products">المنتجات</a>
-        <a href="#categories">الأقسام</a>
-        <a href="#story">قصتنا</a>
+        <a href="#">الرئيسية</a>
+        <a class="active" href="#shop">المتجر</a>
+        <a href="#shop">الأقسام</a>
         <a href="#contact">تواصل معنا</a>
       </nav>
       <div class="header-actions">
@@ -39,60 +39,46 @@
     </header>
 
     <main>
-      <section class="hero">
-        <div class="hero-content">
-          <span class="eyebrow">طازجة كل يوم</span>
-          <h1>لحظات حلوة<br /><em>تستحقها.</em></h1>
-          <p>اكتشف تشكيلة ناعمة من أشهى الحلويات الشرقية والغربية، صنعت بعناية لتملأ يومك بالسعادة.</p>
-          <a class="primary-btn" href="#products">تسوّق الآن <span>←</span></a>
-        </div>
-        <div class="hero-visual">
-          <div class="hero-circle"></div>
-          <div class="hero-image" role="img" aria-label="صينية حلويات متنوعة"></div>
-          <div class="fresh-badge">
-            <span>100%</span>
-            <small>طازجة</small>
-          </div>
-        </div>
+      <section class="shop-banner">
+        <div class="breadcrumbs"><a href="#">الرئيسية</a><span>/</span><strong>المتجر</strong></div>
+        <span class="eyebrow">طازجة من مخبزنا</span>
+        <h1>تسوّق حلوياتنا</h1>
+        <p>صُنعت بحب، لتضيف لحياتك مذاقًا أحلى.</p>
       </section>
 
-      <section class="categories" id="categories">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">اختر مزاجك</span>
-            <h2>تسوق حسب القسم</h2>
+      <section class="shop-layout" id="shop">
+        <aside class="shop-sidebar" id="shopSidebar">
+          <div class="sidebar-title"><h2>تصفّح المتجر</h2><button id="closeFilters" class="close-btn" aria-label="إغلاق الفلاتر">×</button></div>
+          <div class="filter-group">
+            <h3>الأقسام</h3>
+            <button class="category-filter active" data-category="الكل">كل المنتجات <span>8</span></button>
+            <button class="category-filter" data-category="شرقية">حلويات شرقية <span>3</span></button>
+            <button class="category-filter" data-category="شوكولاتة">شوكولاتة <span>2</span></button>
+            <button class="category-filter" data-category="كيك">كيك ومخبوزات <span>2</span></button>
+            <button class="category-filter" data-category="موسمية">حلويات موسمية <span>1</span></button>
           </div>
-          <a href="#products">عرض الكل <span>←</span></a>
-        </div>
-        <div class="category-grid" id="categoryGrid"></div>
-      </section>
+          <div class="filter-group price-filter">
+            <h3>السعر</h3>
+            <label for="priceRange">حتى <span id="priceValue">150</span> ر.س</label>
+            <input id="priceRange" type="range" min="40" max="150" value="150" />
+            <div class="price-range-labels"><span>40 ر.س</span><span>150 ر.س</span></div>
+          </div>
+          <div class="sidebar-note"><span>✦</span><p>كل قطعة تُحضّر طازجة يوميًا بمكونات مختارة بعناية.</p></div>
+        </aside>
 
-      <section class="products" id="products">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">الأكثر طلبًا</span>
-            <h2>اختياراتنا المميزة</h2>
+        <div class="shop-products">
+          <div class="shop-toolbar">
+            <div class="shop-results"><button class="mobile-filter-btn" id="mobileFilterBtn">☷ الفلاتر</button><span id="resultCount">عرض 8 منتجات</span></div>
+            <label class="sort-control">ترتيب حسب
+              <select id="sortSelect" aria-label="ترتيب المنتجات">
+                <option value="featured">مميزة</option>
+                <option value="price-low">السعر: الأقل أولًا</option>
+                <option value="price-high">السعر: الأعلى أولًا</option>
+                <option value="name">الاسم</option>
+              </select>
+            </label>
           </div>
-          <div class="filter-list" id="filters">
-            <button class="filter active" data-category="الكل">الكل</button>
-            <button class="filter" data-category="شرقية">شرقية</button>
-            <button class="filter" data-category="شوكولاتة">شوكولاتة</button>
-            <button class="filter" data-category="كيك">كيك</button>
-          </div>
-        </div>
-        <div class="product-grid" id="productGrid"></div>
-      </section>
-
-      <section class="story" id="story">
-        <div class="story-image" role="img" aria-label="خباز يحضر الحلويات"></div>
-        <div class="story-content">
-          <span class="eyebrow">من المطبخ إلى قلبك</span>
-          <h2>نصنع الحلاوة<br />بأجود المكونات</h2>
-          <p>من أجود أنواع الشوكولاتة إلى المكسرات المختارة بعناية، نستخدم مكونات طبيعية ونصفات تقليدية تصنع فرقًا في كل لقمة.</p>
-          <div class="story-features">
-            <div><strong>طازجة يوميًا</strong><span>نجهز طلبك بعناية</span></div>
-            <div><strong>مكونات مختارة</strong><span>جودة لا نقبل أقل منها</span></div>
-          </div>
+          <div class="product-grid" id="productGrid"></div>
         </div>
       </section>
     </main>
@@ -104,9 +90,9 @@
       </div>
       <div class="footer-links">
         <strong>روابط سريعة</strong>
-        <a href="#products">المنتجات</a>
-        <a href="#categories">الأقسام</a>
-        <a href="#story">قصتنا</a>
+        <a href="#shop">المتجر</a>
+        <a href="#shop">الأقسام</a>
+        <a href="#contact">تواصل معنا</a>
       </div>
       <div class="footer-links">
         <strong>خدمة العملاء</strong>

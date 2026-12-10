@@ -1,42 +1,39 @@
-const categories = [
-  { name: "حلويات شرقية", image: "assets/eastern.svg" },
-  { name: "شوكولاتة", image: "assets/chocolate.svg" },
-  { name: "كيك ومخبوزات", image: "assets/cake.svg" },
-  { name: "حلويات موسمية", image: "assets/seasonal.svg" }
-];
-
 const products = [
   { id: 1, name: "بقلاوة بالفستق", category: "شرقية", price: 85, badge: "الأكثر مبيعًا", image: "assets/eastern.svg" },
-  { id: 2, name: "بوكس شوكولاتة فاخر", category: "شوكولاتة", price: 120, badge: "جديد", image: "assets/chocolate.svg" },
-  { id: 3, name: "كيك الفراولة", category: "كيك", price: 95, badge: "طازج", image: "assets/cake.svg" },
-  { id: 4, name: "معمول بالتمر", category: "شرقية", price: 65, badge: "تقليدي", image: "assets/seasonal.svg" }
+  { id: 2, name: "بوكس شوكولاتة فاخر", category: "شوكولاتة", price: 120, badge: "الأكثر مبيعًا", image: "assets/chocolate.svg" },
+  { id: 3, name: "كيك الفراولة", category: "كيك", price: 95, badge: "جديد", image: "assets/cake.svg" },
+  { id: 4, name: "معمول بالتمر", category: "شرقية", price: 65, badge: "", image: "assets/seasonal.svg" },
+  { id: 5, name: "تشكيلة كنافة", category: "شرقية", price: 78, badge: "طازج اليوم", image: "assets/eastern.svg" },
+  { id: 6, name: "ترافل الشوكولاتة", category: "شوكولاتة", price: 110, badge: "", image: "assets/chocolate.svg" },
+  { id: 7, name: "كيك الفانيلا والتوت", category: "كيك", price: 135, badge: "جديد", image: "assets/cake.svg" },
+  { id: 8, name: "لقيمات بالعسل", category: "موسمية", price: 50, badge: "", image: "assets/seasonal.svg" }
 ];
 
 const cart = new Map();
-const categoryGrid = document.querySelector("#categoryGrid");
 const productGrid = document.querySelector("#productGrid");
 const cartItems = document.querySelector("#cartItems");
 const cartCount = document.querySelector("#cartCount");
 const cartTotal = document.querySelector("#cartTotal");
+let activeCategory = "الكل";
 
-categoryGrid.innerHTML = categories.map((category) => `
-  <article class="category-card" data-name="${category.name}">
-    <img src="${category.image}" alt="${category.name}" />
-    <span>${category.name}</span>
-  </article>
-`).join("");
-
-function renderProducts(filter = "الكل", search = "") {
-  const filtered = products.filter((product) => {
-    const categoryMatch = filter === "الكل" || product.category === filter;
-    const searchMatch = product.name.includes(search);
-    return categoryMatch && searchMatch;
-  });
+function renderProducts() {
+  const maxPrice = Number(document.querySelector("#priceRange").value);
+  const search = document.querySelector("#searchInput").value.trim();
+  const sort = document.querySelector("#sortSelect").value;
+  const filtered = products.filter((product) =>
+    (activeCategory === "الكل" || product.category === activeCategory)
+    && product.price <= maxPrice
+    && product.name.includes(search)
+  );
+  if (sort === "price-low") filtered.sort((a, b) => a.price - b.price);
+  if (sort === "price-high") filtered.sort((a, b) => b.price - a.price);
+  if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name, "ar"));
+  document.querySelector("#resultCount").textContent = `عرض ${filtered.length} منتجات`;
   productGrid.innerHTML = filtered.map((product) => `
     <article class="product-card">
       <div class="product-image">
         <img src="${product.image}" alt="${product.name}" />
-        <span class="product-badge">${product.badge}</span>
+        ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ""}
       </div>
       <div class="product-info">
         <span class="product-category">${product.category}</span>
@@ -52,12 +49,18 @@ function renderProducts(filter = "الكل", search = "") {
 
 renderProducts();
 
-document.querySelector("#filters").addEventListener("click", (event) => {
-  if (!event.target.classList.contains("filter")) return;
-  document.querySelectorAll(".filter").forEach((button) => button.classList.remove("active"));
-  event.target.classList.add("active");
-  renderProducts(event.target.dataset.category);
+document.querySelector(".shop-sidebar").addEventListener("click", (event) => {
+  const button = event.target.closest(".category-filter");
+  if (!button) return;
+  activeCategory = button.dataset.category;
+  document.querySelectorAll(".category-filter").forEach((item) => item.classList.toggle("active", item === button));
+  renderProducts();
 });
+document.querySelector("#priceRange").addEventListener("input", (event) => {
+  document.querySelector("#priceValue").textContent = event.target.value;
+  renderProducts();
+});
+document.querySelector("#sortSelect").addEventListener("change", renderProducts);
 
 function updateCart() {
   let count = 0;
@@ -124,7 +127,10 @@ function closeCart() {
 }
 document.querySelector("#cartBtn").addEventListener("click", openCart);
 document.querySelector("#closeCart").addEventListener("click", closeCart);
-overlay.addEventListener("click", closeCart);
+overlay.addEventListener("click", () => {
+  closeCart();
+  shopSidebar.classList.remove("open");
+});
 
 const searchOverlay = document.querySelector("#searchOverlay");
 document.querySelector("#searchBtn").addEventListener("click", () => {
@@ -137,11 +143,29 @@ document.querySelector("#closeSearch").addEventListener("click", () => {
   searchOverlay.setAttribute("aria-hidden", "true");
 });
 document.querySelector("#searchInput").addEventListener("input", (event) => {
-  renderProducts("الكل", event.target.value.trim());
+  activeCategory = "الكل";
+  document.querySelectorAll(".category-filter").forEach((item) => item.classList.toggle("active", item.dataset.category === "الكل"));
+  renderProducts();
+});
+document.querySelector("#searchInput").addEventListener("keydown", (event) => {
+  if (event.key !== "Enter") return;
+  searchOverlay.classList.remove("open");
+  searchOverlay.setAttribute("aria-hidden", "true");
+  document.querySelector("#shop").scrollIntoView({ behavior: "smooth" });
 });
 
 document.querySelector("#menuBtn").addEventListener("click", () => {
   document.querySelector(".nav").classList.toggle("open");
+});
+
+const shopSidebar = document.querySelector("#shopSidebar");
+document.querySelector("#mobileFilterBtn").addEventListener("click", () => {
+  shopSidebar.classList.add("open");
+  overlay.classList.add("open");
+});
+document.querySelector("#closeFilters").addEventListener("click", () => {
+  shopSidebar.classList.remove("open");
+  overlay.classList.remove("open");
 });
 
 document.querySelector("#newsletterForm").addEventListener("submit", (event) => {
